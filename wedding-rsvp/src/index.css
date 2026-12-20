@@ -2302,6 +2302,24 @@ h3 {
   border-radius: 999px;
 }
 
+.guest-type-markers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.guest-type-markers span {
+  padding: 3px 8px;
+  border: 1px solid rgba(142, 31, 29, 0.24);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .admin-table .caption {
   margin-top: 6px;
   color: var(--text-muted);

@@ -99,7 +99,15 @@ export default function AdminPortal() {
                 return (
                   <tr key={idx} className={rowClass}>
                     <td>{resp.invitation_id}</td>
-                    <td>{resp.name}</td>
+                    <td>
+                      {resp.name}
+                      {(resp.is_child || resp.is_infant) && (
+                        <div className="guest-type-markers">
+                          {resp.is_child && <span>Child</span>}
+                          {resp.is_infant && <span>Infant</span>}
+                        </div>
+                      )}
+                    </td>
                     <td>
                       <div className="attending-mark">
                         {resp.attended === 'Yes'

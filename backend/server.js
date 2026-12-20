@@ -471,6 +471,8 @@ app.get('/api/admin/all-responses', async (_req, res) => {
           invitation_id: row.id,
           primary_guest: row.primary_guest,
           name: guest.name,
+          is_child: Boolean(guest.is_child),
+          is_infant: Boolean(guest.is_infant),
           attended: response
             ? response.attending
               ? 'Yes'
@@ -520,6 +522,8 @@ app.get('/api/admin/export-csv', async (_req, res) => {
         'Invitation ID',
         'Primary Guest',
         'Guest Name',
+        'Child',
+        'Infant',
         'Attending',
         'Course 1',
         'Course 2',
@@ -546,6 +550,8 @@ app.get('/api/admin/export-csv', async (_req, res) => {
             row.id,
             row.primary_guest,
             guest.name,
+            guest.is_child ? 'Yes' : 'No',
+            guest.is_infant ? 'Yes' : 'No',
             response
               ? response.attending
                 ? 'Yes'

@@ -152,6 +152,20 @@ async function seedInvitations() {
   let updatedResponses = 0;
 
   for (const invitation of entries) {
+    const previousInvitationResult = await pool.query(
+      'SELECT guests FROM invitations WHERE id = $1',
+      [invitation.qr_code]
+    );
+    const previousGuests = previousInvitationResult.rows.length > 0
+      ? parseJsonField(previousInvitationResult.rows[0].guests, null)
+      : [];
+
+    if (!Array.isArray(previousGuests)) {
+      throw new Error(`Invalid guest data for ${invitation.qr_code}; refusing to alter it.`);
+    }
+
+    const guestsChanged = JSON.stringify(previousGuests) !== JSON.stringify(invitation.guests);
+
     const result = await pool.query(
       `
         INSERT INTO invitations (
@@ -189,6 +203,10 @@ async function seedInvitations() {
       updated += 1;
     }
 
+    if (!guestsChanged) {
+      continue;
+    }
+
     const responseResult = await pool.query(
       'SELECT response_data FROM responses WHERE invitation_id = $1',
       [invitation.qr_code]
@@ -203,10 +221,16 @@ async function seedInvitations() {
       throw new Error(`Invalid response data for ${invitation.qr_code}; refusing to alter it.`);
     }
 
+    const previousGuestsById = new Map(previousGuests.map((guest) => [guest.id, guest]));
     const unmatchedResponses = [...existingResponses];
     const synchronizedResponses = invitation.guests.map((guest) => {
       const responseIndex = unmatchedResponses.findIndex(
-        (response) => response?.name === guest.name
+        (response) => {
+          const previousGuest = previousGuestsById.get(response?.guestId);
+          return previousGuest
+            ? previousGuest.name === guest.name
+            : response?.name === guest.name;
+        }
       );
 
       if (responseIndex === -1) {

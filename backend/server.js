@@ -117,8 +117,7 @@ async function resolvePublicInvitation(invitationKey) {
   return result.rows[0] || null;
 }
 
-// Inserts new invitations and updates existing invitation details.
-// This does not update or delete anything in the responses table.
+// Synchronizes invitation details and retains responses only for guests still invited.
 async function seedInvitations() {
   console.log('Synchronising invitations from invitations.json...');
 
@@ -133,20 +132,26 @@ async function seedInvitations() {
   const fileText = fs.readFileSync(invitationsPath, 'utf8');
   const invitations = JSON.parse(fileText);
   const entries = Object.values(invitations);
+  const invalidEntries = entries.filter(
+    (invitation) => !invitation.qr_code || !Array.isArray(invitation.guests)
+  );
+
+  if (entries.length === 0 || invalidEntries.length > 0) {
+    throw new Error('Refusing to synchronize an empty or invalid invitation list.');
+  }
+
+  const invitationIds = entries.map((invitation) => invitation.qr_code);
+  if (new Set(invitationIds).size !== invitationIds.length) {
+    throw new Error('Refusing to synchronize duplicate invitation IDs.');
+  }
 
   console.log(`Found ${entries.length} invitations in invitations.json`);
 
   let inserted = 0;
   let updated = 0;
-  let skipped = 0;
+  let updatedResponses = 0;
 
   for (const invitation of entries) {
-    if (!invitation.qr_code) {
-      console.warn('Skipping invitation with no qr_code:', invitation);
-      skipped += 1;
-      continue;
-    }
-
     const result = await pool.query(
       `
         INSERT INTO invitations (
@@ -183,13 +188,60 @@ async function seedInvitations() {
     } else {
       updated += 1;
     }
+
+    const responseResult = await pool.query(
+      'SELECT response_data FROM responses WHERE invitation_id = $1',
+      [invitation.qr_code]
+    );
+
+    if (responseResult.rows.length === 0) {
+      continue;
+    }
+
+    const existingResponses = parseJsonField(responseResult.rows[0].response_data, null);
+    if (!Array.isArray(existingResponses)) {
+      throw new Error(`Invalid response data for ${invitation.qr_code}; refusing to alter it.`);
+    }
+
+    const unmatchedResponses = [...existingResponses];
+    const synchronizedResponses = invitation.guests.map((guest) => {
+      const responseIndex = unmatchedResponses.findIndex(
+        (response) => response?.name === guest.name
+      );
+
+      if (responseIndex === -1) {
+        return null;
+      }
+
+      const [response] = unmatchedResponses.splice(responseIndex, 1);
+      return { ...response, guestId: guest.id };
+    });
+
+    if (JSON.stringify(existingResponses) !== JSON.stringify(synchronizedResponses)) {
+      await pool.query(
+        'UPDATE responses SET response_data = $1 WHERE invitation_id = $2',
+        [JSON.stringify(synchronizedResponses), invitation.qr_code]
+      );
+      updatedResponses += 1;
+    }
+  }
+
+  const staleInvitations = await pool.query(
+    'SELECT id FROM invitations WHERE NOT (id = ANY($1::text[]))',
+    [invitationIds]
+  );
+  const staleIds = staleInvitations.rows.map((row) => row.id);
+
+  if (staleIds.length > 0) {
+    await pool.query('DELETE FROM responses WHERE invitation_id = ANY($1::text[])', [staleIds]);
+    await pool.query('DELETE FROM invitations WHERE id = ANY($1::text[])', [staleIds]);
   }
 
   console.log('Invitation synchronisation complete');
   console.log(`Inserted: ${inserted}`);
   console.log(`Updated: ${updated}`);
-  console.log(`Skipped: ${skipped}`);
-  console.log('Existing RSVP and menu responses were not modified.');
+  console.log(`Updated RSVP records for remaining guests: ${updatedResponses}`);
+  console.log(`Removed stale invitations: ${staleIds.length}`);
 }
 
 async function initDatabase() {

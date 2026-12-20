@@ -32,22 +32,13 @@
     "qr_code": "INV-002",
     "invite_id": "2",
     "primary_guest": "Olivia Dunbar",
-    "party_size": 2,
+    "party_size": 1,
     "guests": [
       {
         "id": "INV-002-guest-01",
         "name": "Olivia Dunbar",
         "first_name": "Olivia",
         "second_name": "Dunbar",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      },
-      {
-        "id": "INV-002-guest-02",
-        "name": "Beniamin Ambroziak",
-        "first_name": "Beniamin",
-        "second_name": "Ambroziak",
         "is_named": true,
         "is_child": false,
         "is_infant": false
@@ -469,26 +460,6 @@
     "has_responded": false,
     "response": null,
     "public_token": "zcne6nnw"
-  },
-  "INV-016": {
-    "qr_code": "INV-016",
-    "invite_id": "16",
-    "primary_guest": "Cel Sicam",
-    "party_size": 1,
-    "guests": [
-      {
-        "id": "INV-016-guest-01",
-        "name": "Cel Sicam",
-        "first_name": "Cel",
-        "second_name": "Sicam",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      }
-    ],
-    "has_responded": false,
-    "response": null,
-    "public_token": "plmn2tcu"
   },
   "INV-017": {
     "qr_code": "INV-017",
@@ -1020,44 +991,6 @@
     "response": null,
     "public_token": "kf7tvitc"
   },
-  "INV-030": {
-    "qr_code": "INV-030",
-    "invite_id": "30",
-    "primary_guest": "Ross Sicam",
-    "party_size": 3,
-    "guests": [
-      {
-        "id": "INV-030-guest-01",
-        "name": "Ross Sicam",
-        "first_name": "Ross",
-        "second_name": "Sicam",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      },
-      {
-        "id": "INV-030-guest-02",
-        "name": "Emma Sicam",
-        "first_name": "Emma",
-        "second_name": "Sicam",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      },
-      {
-        "id": "INV-030-guest-03",
-        "name": "Isaac Sicam",
-        "first_name": "Isaac",
-        "second_name": "Sicam",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      }
-    ],
-    "has_responded": false,
-    "response": null,
-    "public_token": "rthwgdug"
-  },
   "INV-031": {
     "qr_code": "INV-031",
     "invite_id": "31",
@@ -1160,7 +1093,7 @@
     "qr_code": "INV-035",
     "invite_id": "35",
     "primary_guest": "Glenn Gines",
-    "party_size": 4,
+    "party_size": 2,
     "guests": [
       {
         "id": "INV-035-guest-01",
@@ -1173,26 +1106,8 @@
       },
       {
         "id": "INV-035-guest-02",
-        "name": "Ellen Gines",
-        "first_name": "Ellen",
-        "second_name": "Gines",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      },
-      {
-        "id": "INV-035-guest-03",
         "name": "Sean Gines",
         "first_name": "Sean",
-        "second_name": "Gines",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      },
-      {
-        "id": "INV-035-guest-04",
-        "name": "Ysabella Gines",
-        "first_name": "Ysabella",
         "second_name": "Gines",
         "is_named": true,
         "is_child": false,
@@ -1397,31 +1312,11 @@
     "response": null,
     "public_token": "pvcns5b8"
   },
-  "INV-043": {
-    "qr_code": "INV-043",
-    "invite_id": "43",
-    "primary_guest": "Jamie Dunbar",
-    "party_size": 1,
-    "guests": [
-      {
-        "id": "INV-043-guest-01",
-        "name": "Jamie Dunbar",
-        "first_name": "Jamie",
-        "second_name": "Dunbar",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      }
-    ],
-    "has_responded": false,
-    "response": null,
-    "public_token": "kmuofibr"
-  },
   "INV-044": {
     "qr_code": "INV-044",
     "invite_id": "44",
     "primary_guest": "Laura Dunbar",
-    "party_size": 4,
+    "party_size": 3,
     "guests": [
       {
         "id": "INV-044-guest-01",
@@ -1445,15 +1340,6 @@
         "id": "INV-044-guest-03",
         "name": "Grace Owens",
         "first_name": "Grace",
-        "second_name": "Owens",
-        "is_named": true,
-        "is_child": true,
-        "is_infant": false
-      },
-      {
-        "id": "INV-044-guest-04",
-        "name": "Jayden Owens",
-        "first_name": "Jayden",
         "second_name": "Owens",
         "is_named": true,
         "is_child": true,
@@ -1676,26 +1562,6 @@
     "response": null,
     "public_token": "rvgrqnmz"
   },
-  "INV-052": {
-    "qr_code": "INV-052",
-    "invite_id": "52",
-    "primary_guest": "Robert Marshall",
-    "party_size": 1,
-    "guests": [
-      {
-        "id": "INV-052-guest-01",
-        "name": "Robert Marshall",
-        "first_name": "Robert",
-        "second_name": "Marshall",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      }
-    ],
-    "has_responded": false,
-    "response": null,
-    "public_token": "xljb6xav"
-  },
   "INV-053": {
     "qr_code": "INV-053",
     "invite_id": "53",
@@ -1831,35 +1697,6 @@
     "has_responded": false,
     "response": null,
     "public_token": "k0otkylq"
-  },
-  "INV-058": {
-    "qr_code": "INV-058",
-    "invite_id": "58",
-    "primary_guest": "Mary Fitzsimmons",
-    "party_size": 2,
-    "guests": [
-      {
-        "id": "INV-058-guest-01",
-        "name": "Mary Fitzsimmons",
-        "first_name": "Mary",
-        "second_name": "Fitzsimmons",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      },
-      {
-        "id": "INV-058-guest-02",
-        "name": "Jim Fitzsimmons",
-        "first_name": "Jim",
-        "second_name": "Fitzsimmons",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      }
-    ],
-    "has_responded": false,
-    "response": null,
-    "public_token": "of7mxluf"
   },
   "INV-059": {
     "qr_code": "INV-059",
@@ -2274,55 +2111,6 @@
     "has_responded": false,
     "response": null,
     "public_token": "xrunphd3"
-  },
-  "INV-077": {
-    "qr_code": "INV-077",
-    "invite_id": "77",
-    "primary_guest": "Sheela Sicam",
-    "party_size": 1,
-    "guests": [
-      {
-        "id": "INV-077-guest-01",
-        "name": "Sheela Sicam",
-        "first_name": "Sheela",
-        "second_name": "Sicam",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      }
-    ],
-    "has_responded": false,
-    "response": null,
-    "public_token": "bfpuozom"
-  },
-  "INV-078": {
-    "qr_code": "INV-078",
-    "invite_id": "78",
-    "primary_guest": "Kim Schmidt",
-    "party_size": 2,
-    "guests": [
-      {
-        "id": "INV-078-guest-01",
-        "name": "Kim Schmidt",
-        "first_name": "Kim",
-        "second_name": "Schmidt",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      },
-      {
-        "id": "INV-078-guest-02",
-        "name": "Scott Schmidt",
-        "first_name": "Scott",
-        "second_name": "Schmidt",
-        "is_named": true,
-        "is_child": false,
-        "is_infant": false
-      }
-    ],
-    "has_responded": false,
-    "response": null,
-    "public_token": "qpcjaweu"
   },
   "INV-079": {
     "qr_code": "INV-079",

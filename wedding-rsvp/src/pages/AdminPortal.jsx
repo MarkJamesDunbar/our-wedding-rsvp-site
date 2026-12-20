@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { apiPath } from '../config/api';
+import { menuDetails } from '../data/menuOptions';
 
 export default function AdminPortal() {
   const [responses, setResponses] = useState([]);
@@ -95,6 +96,7 @@ export default function AdminPortal() {
                 let rowClass = '';
                 if (resp.attended === 'Yes') rowClass = 'row-attending';
                 else if (resp.attended === 'Not yet responded') rowClass = 'row-pending';
+                const childMenuApplies = resp.is_child && resp.attended === 'Yes';
 
                 return (
                   <tr key={idx} className={rowClass}>
@@ -118,9 +120,9 @@ export default function AdminPortal() {
                       </div>
                       <div className="caption">{resp.last_updated}</div>
                     </td>
-                    <td>{resp.course_1}</td>
-                    <td>{resp.course_2}</td>
-                    <td>{resp.course_3}</td>
+                    <td>{childMenuApplies ? menuDetails.childrensMenu.items[0] : resp.course_1}</td>
+                    <td>{childMenuApplies ? menuDetails.childrensMenu.items[1] : resp.course_2}</td>
+                    <td>{childMenuApplies ? menuDetails.childrensMenu.items[2] : resp.course_3}</td>
                     <td>{resp.dietary}</td>
                     <td>{resp.song_suggestion}</td>
                   </tr>
